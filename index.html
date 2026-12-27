@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src https://api.github.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>承認</title>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<main hidden>
+  <form id="setup" hidden>
+    <h1>最初の設定</h1>
+    <p>GitHub で作った鍵を貼って、保存を押します。鍵は暗号にして、この端末の中だけにしまいます。</p>
+    <label for="token">鍵</label>
+    <input id="token" type="text" class="secret" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+    <button id="save" type="submit">保存</button>
+  </form>
+  <section id="locked" hidden>
+    <h1>承認</h1>
+    <p>指紋などで画面ロックを外すと、PR が出ます。</p>
+    <button id="unlock" type="button">ロック解除</button>
+  </section>
+  <section id="detail" hidden>
+    <p id="number"></p>
+    <h1 id="title"></h1>
+    <p>最後のコミット <code id="sha"></code></p>
+    <p><a id="diff" target="_blank" rel="noopener noreferrer">差分</a></p>
+    <button id="approve" type="button" disabled>承認</button>
+  </section>
+  <p id="status" role="status"></p>
+  <button id="forget" type="button" class="quiet" hidden>鍵の削除</button>
+</main>
+<noscript>この画面は JavaScript を使います。</noscript>
+</body>
+</html>
